@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nova Studio</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #4f46e5;
+      --accent-soft: #e0e7ff;
+      --ring: rgba(79, 70, 229, 0.2);
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      --radius: 16px;
+      --max: 1080px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+      background: radial-gradient(circle at top right, #eef2ff 0%, var(--bg) 40%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(100% - 2rem, var(--max));
+      margin-inline: auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(246, 248, 251, 0.8);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.9rem 0;
+    }
+
+    .brand {
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.2rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 0.72rem 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px var(--ring);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-secondary {
+      background: var(--accent-soft);
+      color: #3730a3;
+    }
+
+    main {
+      padding: 3.8rem 0 4rem;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 52ch;
+      margin-bottom: 1.4rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .hero-card {
+      background: var(--card);
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.3rem;
+    }
+
+    .stat {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.7rem 0;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 0.95rem;
+    }
+
+    .stat:last-child {
+      border-bottom: none;
+    }
+
+    .stat strong {
+      color: var(--accent);
+    }
+
+    .section-title {
+      margin-top: 4rem;
+      margin-bottom: 1rem;
+      font-size: 1.6rem;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      margin-bottom: 1.2rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.1rem;
+    }
+
+    .card h3 {
+      font-size: 1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    footer {
+      margin-top: 4rem;
+      border-top: 1px solid #e2e8f0;
+      color: var(--muted);
+      padding-top: 1rem;
+      font-size: 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        display: none;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">Nova<span>Studio</span></a>
+      <nav class="nav-links">
+        <a href="#">Work</a>
+        <a href="#">Services</a>
+        <a href="#">About</a>
+        <a href="#">Contact</a>
+      </nav>
+      <button class="btn btn-secondary">Get Started</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <h1>Design that feels effortless.</h1>
+        <p>
+          We craft clean digital experiences with clarity, speed, and style.
+          Built for teams that care about details and outcomes.
+        </p>
+        <div class="hero-actions">
+          <button class="btn btn-primary">Start a Project</button>
+          <button class="btn btn-secondary">See Our Work</button>
+        </div>
+      </div>
+
+      <aside class="hero-card">
+        <div class="stat"><span>Projects Delivered</span><strong>240+</strong></div>
+        <div class="stat"><span>Client Satisfaction</span><strong>99%</strong></div>
+        <div class="stat"><span>Avg. Launch Time</span><strong>3 Weeks</strong></div>
+        <div class="stat"><span>Support Coverage</span><strong>24/7</strong></div>
+      </aside>
+    </section>
+
+    <h2 class="section-title">What We Do</h2>
+    <p class="section-sub">Simple, focused services that move your business forward.</p>
+    <section class="grid">
+      <article class="card">
+        <h3>Product Design</h3>
+        <p>Clean interfaces and thoughtful interactions that users instantly understand.</p>
+      </article>
+      <article class="card">
+        <h3>Web Development</h3>
+        <p>Fast, accessible websites built with modern standards and performance in mind.</p>
+      </article>
+      <article class="card">
+        <h3>Growth Strategy</h3>
+        <p>Data-led decisions that improve conversions and sharpen your digital presence.</p>
+      </article>
+    </section>
+
+    <footer>
+      <span>© 2026 NovaStudio. All rights reserved.</span>
+      <span>hello@novastudio.com</span>
+    </footer>
+  </main>
+</body>
+</html>
